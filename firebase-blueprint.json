@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "PlayerSave": {
+      "title": "PlayerSave",
+      "description": "Private owner-only cloud save storing level progression, star ratings, tutorial status, and daily mission progress.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth user UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "totalScore": {
+          "type": "integer",
+          "description": "Aggregate player score across campaign levels, daily challenge, and claimed daily missions."
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Total campaign stars earned by the player."
+        },
+        "highestUnlockedIndex": {
+          "type": "integer",
+          "description": "Highest unlocked campaign level zero-based index."
+        },
+        "tutorialCompleted": {
+          "type": "boolean",
+          "description": "Whether the player finished or dismissed the interactive slingshot tutorial."
+        },
+        "levels": {
+          "type": "object",
+          "description": "Map of levelId to bestScore, stars, and cleared flags."
+        },
+        "daily": {
+          "type": "object",
+          "description": "Daily mission counters, claimed reward IDs, and daily challenge score."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when cloud save was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when cloud save was last synced."
+        }
+      },
+      "required": [
+        "uid",
+        "totalScore",
+        "totalStars",
+        "highestUnlockedIndex",
+        "tutorialCompleted",
+        "levels",
+        "daily",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public, PII-free player scoreboard summary displayed in the global and daily leaderboards.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public nickname shown on the scoreboard.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "totalScore": {
+          "type": "integer",
+          "description": "Aggregate best score across all levels and daily bonuses."
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Aggregate campaign star count."
+        },
+        "dailyBestScore": {
+          "type": "integer",
+          "description": "Best score achieved on the daily challenge fortress."
+        },
+        "dailyDate": {
+          "type": "string",
+          "description": "YYYY-MM-DD date string corresponding to dailyBestScore.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Explicit visibility flag required for public leaderboard queries."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when entry was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when entry was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "totalScore",
+        "totalStars",
+        "dailyBestScore",
+        "dailyDate",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/PlayerSave"
+      },
+      "description": "Private cloud save document per authenticated user."
+    },
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Public PII-free leaderboard entries ranked by totalScore and dailyBestScore."
+    }
+  }
+}

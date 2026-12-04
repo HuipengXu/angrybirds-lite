@@ -1,0 +1,6 @@
+{
+  "name": "怒鸟弹弓 · Angry Sling",
+  "description": "基于 Box2D 刚体物理引擎复刻的经典抛物线弹射破坏游戏，包含多材质倒塌系统、多技能小鸟、粒子打击特效、程序化音效、新手引导、云存档同步、每日挑战与全球排行榜。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
